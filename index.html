@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Prettier for Code Formatting -->
+    <script src="https://unpkg.com/prettier@2.8.8/standalone.js"></script>
+    <script src="https://unpkg.com/prettier@2.8.8/parser-html.js"></script>
+    <script src="https://unpkg.com/prettier@2.8.8/parser-postcss.js"></script>
+    <script src="https://unpkg.com/prettier@2.8.8/parser-babel.js"></script>
+</head>
+<body>
+    <div id="home-page">
+        <canvas id="bg-canvas"></canvas>
+        <span id="typing-text"></span>
+        <button id="start-btn">
+            <span>CODE NOW</span>
+        </button>
+        <button id="template-btn">
+            TEMPLATES
+            <span></span><span></span><span></span><span></span>
+        </button>
+    </div>
+
+    <!-- Templates Modal -->
+    <div id="templates-modal" class="hidden">
+        <div class="templates-content">
+            <h2>Select a Template</h2>
+            
+            <div class="template-controls">
+                <input type="text" id="template-search" placeholder="Search templates...">
+                <div class="category-filters" id="category-filters">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="Buttons">Buttons</button>
+                    <button class="category-btn" data-category="Forms">Forms</button>
+                    <button class="category-btn" data-category="Cards">Cards</button>
+                    <button class="category-btn" data-category="Loaders">Loaders</button>
+                    <button class="category-btn" data-category="Text">Text</button>
+                    <button class="category-btn" data-category="UI">UI</button>
+                    <button class="category-btn" data-category="Patterns">Patterns</button>
+                    <button class="category-btn" data-category="Custom">Custom</button>
+                </div>
+            </div>
+
+            <div class="template-grid" id="template-grid">
+                <!-- Templates injected by JS -->
+            </div>
+            <button id="close-templates-btn">Close</button>
+        </div>
+    </div>
+
+    <!-- Save Template Modal -->
+    <div id="save-template-modal" class="hidden">
+        <div class="templates-content" style="max-width: 400px;">
+            <h2>Save Custom Template</h2>
+            <input type="text" id="save-template-name" placeholder="Enter template name..." style="width: 100%; padding: 12px; margin: 20px 0; border-radius: 8px; border: 1px solid var(--glass); background: rgba(255,255,255,0.1); color: white; outline: none;">
+            <select id="save-template-category" style="width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 8px; border: 1px solid var(--glass); background: rgba(255,255,255,0.1); color: white; outline: none;">
+                <option value="Custom">Custom</option>
+                <option value="Buttons">Buttons</option>
+                <option value="Forms">Forms</option>
+                <option value="Cards">Cards</option>
+                <option value="Loaders">Loaders</option>
+                <option value="Text">Text</option>
+                <option value="UI">UI</option>
+                <option value="Patterns">Patterns</option>
+            </select>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button id="save-template-confirm-btn" class="button" style="padding: 8px 20px;">Save</button>
+                <button id="close-save-template-btn" class="button" style="padding: 8px 20px; background: transparent; border: 1px solid var(--glass);">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <div class="container" id="editor-page" style="display: none;">
+        <div class="editor-pane">
+            <div class="toolbar">
+                <button id="save-btn" class="button">
+                    <span class="button-content">Save Code</span>
+                </button>
+                <button id="format-btn" class="button">
+                    <span class="button-content">Format Code</span>
+                </button>
+                <button id="minify-btn" class="button">
+                    <span class="button-content">Minify CSS</span>
+                </button>
+                <button id="reset-btn" class="button">
+                    <span class="button-content">Reset Code</span>
+                </button>
+                <button id="home-btn" class="button">
+                    <span class="button-content">Home</span>
+                </button>
+                <button id="save-template-btn" class="button">
+                    <span class="button-content">Save Template</span>
+                </button>
+                <button id="share-btn" class="button">
+                    <span class="button-content">Share</span>
+                </button>
+                <button id="toggle-view-btn" class="button">
+                    <span class="button-content">Toggle View</span>
+                </button>
+            </div>
+            <div class="code-box">
+                <div class="label">HTML</div>
+                <textarea id="html-code" spellcheck="false"></textarea>
+                <div class="suggestion-tooltip hidden"></div>
+            </div>
+            <div class="code-box">
+                <div class="label">CSS</div>
+                <textarea id="css-code" spellcheck="false"></textarea>
+                <div class="suggestion-tooltip hidden"></div>
+            </div>
+            <div class="code-box">
+                <div class="label">JS</div>
+                <textarea id="js-code" spellcheck="false"></textarea>
+                <div class="suggestion-tooltip hidden"></div>
+            </div>
+        </div>
+        <div class="preview-pane">
+            <div class="label">Output</div>
+            <iframe id="preview-frame"></iframe>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>
